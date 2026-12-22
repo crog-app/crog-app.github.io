@@ -1,0 +1,6 @@
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+/i/*
+  Cache-Control: public, max-age=86400
+/h/*
+  Cache-Control: public, max-age=86400
