@@ -7,11 +7,14 @@
   // 기기 언어를 순서대로 보고, 페이지가 있는 첫 언어를 고른다. (앱의 L10n.pick과 같은 규칙)
   const british = ('GB IE AU NZ CA ZA IN SG HK MY PK BD LK NG GH KE UG TZ ZM ZW JM TT MT CY '
     + '001 150').split(' ');
+  const renamed = {
+    iw: 'he', in: 'id', nb: 'no', nn: 'no', tl: 'fil', bs: 'hr', gsw: 'de', rm: 'de',
+  };
   const pick = (have) => {
     for (const w of navigator.languages || [navigator.language]) {
       const [c, ...rest] = w.split('-');
       const tail = rest.map((s) => s.toUpperCase());
-      let t = { iw: 'he', in: 'id', nb: 'no', nn: 'no' }[c.toLowerCase()] || c.toLowerCase();
+      let t = renamed[c.toLowerCase()] || c.toLowerCase();
       if (t === 'zh') {
         const hant = tail.includes('HANT') ||
           (!tail.includes('HANS') && ['TW', 'HK', 'MO'].some((r) => tail.includes(r)));
@@ -29,7 +32,7 @@
     return 'en';
   };
   // 퍼즐 링크에는 언어가 두 글자로 들어 있다.
-  const letters = Object.fromEntries('ar:ar bn:bn ca:ca cs:cs da:da de:de el:el en:en en-GB:gb es:es es-419:mx fi:fi fr:fr fr-CA:qc gu:gu he:he hi:hi hr:hr hu:hu id:id it:it ja:ja kn:kn ko:ko ml:ml mr:mr ms:ms nl:nl no:no or:or pa:pa pl:pl pt-BR:br pt-PT:pt ro:ro ru:ru sk:sk sl:sl sv:sv ta:ta te:te th:th tr:tr uk:uk ur:ur vi:vi zh-Hans:cn zh-Hant:tw'.split(' ').map((s) => s.split(':')));
+  const letters = Object.fromEntries('af:af am:am ar:ar az:az be:be bg:bg bn:bn ca:ca cs:cs da:da de:de el:el en:en en-GB:gb es:es es-419:mx et:et eu:eu fa:fa fi:fi fil:ph fr:fr fr-CA:qc gl:gl gu:gu he:he hi:hi hr:hr hu:hu hy:hy id:id is:is it:it ja:ja ka:ka kk:kk km:km kn:kn ko:ko ky:ky lo:lo lt:lt lv:lv mk:mk ml:ml mn:mn mr:mr ms:ms my:my ne:ne nl:nl no:no or:or pa:pa pl:pl pt-BR:br pt-PT:pt ro:ro ru:ru si:si sk:sk sl:sl sq:sq sr:sr sv:sv sw:sw ta:ta te:te th:th tr:tr uk:uk ur:ur vi:vi zh-Hans:cn zh-Hant:tw zu:zu'.split(' ').map((s) => s.split(':')));
   const mine = pick(Object.keys(letters));
   if (mine !== b.tag && b.to && !(b.keep && location.hash === '#keep')) {
     location.replace(b.to.replace('*', b.path ? letters[mine] : mine) + location.search);
