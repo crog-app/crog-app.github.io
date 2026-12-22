@@ -5,6 +5,8 @@
   const $ = (id) => d.getElementById(id);
 
   // 기기 언어를 순서대로 보고, 페이지가 있는 첫 언어를 고른다. (앱의 L10n.pick과 같은 규칙)
+  const british = ('GB IE AU NZ CA ZA IN SG HK MY PK BD LK NG GH KE UG TZ ZM ZW JM TT MT CY '
+    + '001 150').split(' ');
   const pick = (have) => {
     for (const w of navigator.languages || [navigator.language]) {
       const [c, ...rest] = w.split('-');
@@ -16,12 +18,17 @@
         t = hant ? 'zh-Hant' : 'zh-Hans';
       }
       if (t === 'pt') t = tail.length && !tail.includes('BR') ? 'pt-PT' : 'pt-BR';
+      const land = tail.find((s) => /^([A-Z]{2}|\d{3})$/.test(s));
+      let local = t;
+      if (t === 'en' && british.includes(land)) local = 'en-GB';
+      if (t === 'es' && land && land !== 'ES') local = 'es-419';
+      if (t === 'fr' && land === 'CA') local = 'fr-CA';
+      if (have.includes(local)) return local;
       if (have.includes(t)) return t;
     }
     return 'en';
   };
-  const have = b.tags.split(' ');
-  const mine = pick(have);
+  const mine = pick('ar bn ca cs da de el en en-GB es es-419 fi fr fr-CA gu he hi hr hu id it ja kn ko ml mr ms nl no or pa pl pt-BR pt-PT ro ru sk sl sv ta te th tr uk ur vi zh-Hans zh-Hant'.split(' '));
   if (mine !== b.tag && b.to && !(b.keep && location.hash === '#keep')) {
     location.replace(b.to.replace('*', mine) + location.search);
     return;
