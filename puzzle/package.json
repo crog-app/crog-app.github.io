@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.js && node site/check.mjs dist",
-    "dev": "npm run build && wrangler dev"
+    "dev": "npm run build && wrangler dev --upstream-protocol https"
   },
   "devDependencies": {
     "wrangler": "4.176.2"
