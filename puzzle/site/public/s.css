@@ -2,7 +2,7 @@
   --wall: #3f4b42;
   --ink: #fff;
   --soft: #d5ded7;
-  --go: #c2410c;
+  --go: #008932;
   --tall: 1;
 }
 /* 위아래로 긴 문자는 줄 사이를 더 벌린다. (앱의 leading()과 같은 비율) */
@@ -75,22 +75,22 @@ a { color: inherit; }
   margin: 22px auto 0;
   padding: 15px 20px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 99px;
   background: var(--go);
   color: #fff;
   font-size: 18px;
   line-height: calc(1.3 * var(--tall));
   text-decoration: none;
 }
-.go:active { background: #a8370a; }
+.go:active { background: #006e28; }
 .help { margin-top: 12px; color: var(--soft); font-size: 15.5px; text-wrap: pretty; }
 .stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .store {
   flex: 1 1 150px;
   padding: 13px 14px;
-  border-radius: 12px;
-  background: #f3eee3;
-  color: #17302c;
+  border-radius: 99px;
+  background: #fff;
+  color: #1c1c1e;
   line-height: calc(1.3 * var(--tall));
   text-decoration: none;
 }
@@ -108,7 +108,7 @@ a { color: inherit; }
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid #ffffff73;
-  border-radius: 10px;
+  border-radius: 99px;
   background: none;
   color: inherit;
   font: inherit;
@@ -125,7 +125,7 @@ footer a { display: inline-block; padding: 10px 8px; }
 .home .about { margin-top: 26px; text-wrap: pretty; }
 
 /* 긴 글은 종이 위에 */
-.text { background: #eaefec; color: #17302c; }
+.text { background: #fff; color: #1c1c1e; }
 .text main { max-width: 680px; padding-top: 32px; text-align: start; }
 .text h1 { font-size: 27px; line-height: calc(1.25 * var(--tall)); }
 .text h2 { margin-top: 30px; font-size: 18.5px; line-height: calc(1.35 * var(--tall)); }
@@ -135,13 +135,13 @@ footer a { display: inline-block; padding: 10px 8px; }
   min-height: 44px;
   margin-bottom: 22px;
   padding: 0 12px;
-  border: 1px solid #afc0b9;
-  border-radius: 10px;
+  border: 1px solid #c7c7cc;
+  border-radius: 14px;
   background: #fff;
   color: inherit;
   font: inherit;
 }
 @media (prefers-color-scheme: dark) {
-  .text { background: #151d1b; color: #e7edea; }
-  .text select { background: #212c29; border-color: #4a5c56; }
+  .text { background: #111113; color: #f2f2f7; }
+  .text select { background: #2c2c2e; border-color: #48484a; }
 }

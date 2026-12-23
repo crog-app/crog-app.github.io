@@ -4,9 +4,10 @@
 // 한다. 페이지의 틀과 그림 목록은 tool/site.py가 links/<언어 두 글자>.json에 만들어 둔다.
 //
 // 주소의 규칙은 앱의 lib/links.dart와 같다. 물음표 뒤의 첫 글자는 조각 수와 조각 돌리기, 나머지는
-// 친구 기록(초)이다. 예: ?9376 → 108조각, 조각 돌리기, 754초
+// 친구 기록(초)이고, 점 뒤는 몇 번째 판의 기록인지다. 예: ?9376.3 → 108조각, 조각 돌리기, 754초,
+// 1번 판(처음이 0번)
 const LINK = /^\/([a-z]{2})([2-9b-z]{2,3})$/;
-const SETTING = /^\?([2-9b-z]{1,7})(?!\w)(=\w)?/;
+const SETTING = /^\?([2-9b-z]{1,7})(?:\.([2-9b-z]{1,3}))?(?!\w)(=\w)?/;
 
 export default {
   async fetch(request, env) {
@@ -28,12 +29,15 @@ function fill(site, language, number, query) {
   const picture = site.pictures[number];
   if (!picture) return null;
 
+  const digits = (s) => [...s].map((c) => site.digits.indexOf(c));
+  const value = (v) => (v.includes(-1) ? 0 : v.reduce((a, d) => a * site.digits.length + d, 0));
   const m = SETTING.exec(query);
-  const v = m && !m[2] ? [...m[1]].map((c) => site.digits.indexOf(c)) : [-1];
+  const v = m && !m[3] ? digits(m[1]) : [-1];
   const known = !v.includes(-1) && v[0] < site.counts.length * 2;
   const count = known ? site.counts[v[0] >> 1] : 35;
   const turn = known && v[0] % 2 === 1;
-  const seconds = known ? v.slice(1).reduce((a, d) => a * site.digits.length + d, 0) : 0;
+  const seconds = known ? value(v.slice(1)) : 0;
+  const round = seconds ? value(digits(m[2] || '')) : 0;
 
   const rows = Math.max(2, Math.round(Math.sqrt(count / picture.aspect)));
   const cols = Math.max(2, Math.round(count / rows));
@@ -41,11 +45,12 @@ function fill(site, language, number, query) {
   const words = {
     ...picture,
     number,
-    path: `${language}${number}${known ? `?${m[1]}` : ''}`,
+    path: `${language}${number}${known ? `?${m[1]}` : ''}${round ? `.${m[2]}` : ''}`,
     pieces: site.pieces.replace('{n}', rows * cols) + (turn ? ` · ${site.turn}` : ''),
     lead: beat || site.line,
     beat: beat && `<p class="beat">${beat}</p>`,
-    code: `${picture.id}-${count}${turn ? 'r' : ''}${seconds ? `-${seconds}` : ''}`.toUpperCase(),
+    code: [`${picture.id}-${count}${turn ? 'r' : ''}`, seconds, round].filter(Boolean).join('-')
+      .toUpperCase(),
   };
   return site.page.replace(/\{\{(\w+)\}\}/g, (_, name) => words[name]);
 }

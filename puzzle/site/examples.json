@@ -7,5 +7,7 @@
   {"link": "mx7x?p7zz", "id": "fireworks", "pieces": 768, "turn": true, "seconds": 3749},
   {"link": "br4d?d7h7z", "id": "venice", "pieces": 300, "turn": false, "seconds": 86399},
   {"link": "kocz?239", "id": "grandtree", "pieces": 12, "turn": false, "seconds": 32},
-  {"link": "arzs?6", "id": "yokohama", "pieces": 70, "turn": false, "seconds": null}
+  {"link": "arzs?6", "id": "yokohama", "pieces": 70, "turn": false, "seconds": null},
+  {"link": "ko4d?239.3", "id": "venice", "pieces": 12, "turn": false, "seconds": 32, "round": 1},
+  {"link": "ko23?9376.38", "id": "wave", "pieces": 108, "turn": true, "seconds": 754, "round": 31}
 ]

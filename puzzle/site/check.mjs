@@ -36,14 +36,15 @@ const clock = (s) => (s < 3600
 
 // 앱(test/links_test.dart)과 같은 예로 본다.
 const examples = JSON.parse(readFileSync(join(here, 'examples.json')));
-for (const { link, id, pieces, turn, seconds } of examples) {
+for (const { link, id, pieces, turn, seconds, round } of examples) {
   const r = await get(link);
   const page = await r.text();
   check(r.status === 200, link, r.status);
   check(/^text\/html/.test(r.headers.get('content-type')), link, '종류');
   check(!/\{\{|undefined|NaN/.test(page), link, '채우지 못한 자리');
   check(page.includes(`data-path="${link}"`), link, '앱으로 여는 주소');
-  const typed = `${id}-${pieces}${turn ? 'r' : ''}${seconds ? `-${seconds}` : ''}`.toUpperCase();
+  const typed = [`${id}-${pieces}${turn ? 'r' : ''}`, seconds, round].filter(Boolean).join('-')
+    .toUpperCase();
   check(page.includes(`<b id="code">${typed}</b>`), link, '코드', typed);
   check(page.includes('class="beat"') === !!seconds, link, '친구 기록');
   const [, lead] = /property="og:description" content="([^"]*)"/.exec(page) || [, ''];
@@ -55,7 +56,9 @@ for (const { link, id, pieces, turn, seconds } of examples) {
 }
 
 // 메신저가 꼬리표를 붙여도 열리고, 없는 퍼즐은 없다고 한다.
-check((await (await get('ko4d?239&fbclid=x')).text()).includes('VENICE-12-32'), '꼬리표');
+check((await (await get('ko4d?239&fbclid=x')).text()).includes('>VENICE-12-32<'), '꼬리표');
+check((await (await get('ko4d?239.5&fbclid=x')).text()).includes('>VENICE-12-32-3<'), '꼬리표, 판');
+check((await (await get('ko4d?239.')).text()).includes('>VENICE-12-32<'), '마침표');
 check((await (await get('ko4d?fbclid=x')).text()).includes('>VENICE-35<'), '낯선 꼬리표');
 for (const path of ['ko9z?239', 'xx4d', 'nothing']) {
   check((await get(path)).status === 404, path, '404가 아님');
