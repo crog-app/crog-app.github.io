@@ -60,7 +60,7 @@ check((await (await get('ko4d?239&fbclid=x')).text()).includes('>VENICE-12-32<')
 check((await (await get('ko4d?239.5&fbclid=x')).text()).includes('>VENICE-12-32-3<'), '꼬리표, 판');
 check((await (await get('ko4d?239.')).text()).includes('>VENICE-12-32<'), '마침표');
 check((await (await get('ko4d?fbclid=x')).text()).includes('>VENICE-35<'), '낯선 꼬리표');
-for (const path of ['ko9z?239', 'xx4d', 'nothing']) {
+for (const path of ['kozzz?239', 'xx4d', 'nothing']) {
   check((await get(path)).status === 404, path, '404가 아님');
 }
 for (const path of ['', 'ko/', 'privacy/', 'privacy/ko/', 'd/ko.json', 's.js', 's.css',
