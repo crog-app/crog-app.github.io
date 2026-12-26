@@ -9,5 +9,7 @@
   {"link": "kocz?239", "id": "grandtree", "pieces": 12, "turn": false, "seconds": 32},
   {"link": "arzj?6", "id": "bauble", "pieces": 70, "turn": false, "seconds": null},
   {"link": "ko4d?239.3", "id": "venice", "pieces": 12, "turn": false, "seconds": 32, "round": 1},
-  {"link": "ko23?9376.38", "id": "wave", "pieces": 108, "turn": true, "seconds": 754, "round": 31}
+  {"link": "ko23?9376.38", "id": "wave", "pieces": 108, "turn": true, "seconds": 754, "round": 31},
+  {"link": "kobh?239", "id": "frostfirs", "pieces": 12, "turn": false, "seconds": 32},
+  {"link": "en94?c2", "id": "reddoor", "pieces": 192, "turn": true, "seconds": 0}
 ]
