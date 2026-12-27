@@ -30,11 +30,13 @@ for (const list of read('links')) {
     need(`h/${id}.webp`);
   }
 }
-for (const list of read('d')) {
-  for (const [, id] of list.pictures) {
-    need(`d/${id}.webp`);
-    need(`d/t_${id}.webp`);
-  }
+const rows = [
+  ...read('d').flatMap((list) => list.pictures),
+  ...read('d/seasons').flatMap((list) => Object.values(list.seasons).flat()),
+];
+for (const [, id] of rows) {
+  need(`d/${id}.webp`);
+  need(`d/t_${id}.webp`);
 }
 if (missing.size) {
   console.error(`없는 그림 ${missing.size}개:`, [...missing].slice(0, 10).join(' '));
